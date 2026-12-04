@@ -1,5 +1,5 @@
 import { AttributeInfo } from '../../../../ClassFile/types/attributes'
-import { ConstantInfo, ConstantUtf8Info } from '../../../../ClassFile/types/constants'
+import { ConstantInfo } from '../../../../ClassFile/types/constants'
 import { MethodInfo } from '../../../../ClassFile/types/methods'
 import { readAttribute } from './readAttributes'
 
@@ -36,11 +36,4 @@ export function readMethod(
     },
     offset
   }
-}
-
-export function getMethodName(method: MethodInfo, constPool: Array<ConstantInfo>): string {
-  return (
-    (constPool[method.nameIndex] as ConstantUtf8Info).value +
-    (constPool[method.descriptorIndex] as ConstantUtf8Info).value
-  )
 }
