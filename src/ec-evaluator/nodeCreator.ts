@@ -14,13 +14,12 @@ import {
   VariableDeclaratorId
 } from '../ast/types/blocks-and-statements'
 import {
-  ClassDeclaration,
   ConstructorBody,
   ConstructorDeclaration,
   ConstructorDeclarator,
   UnannType
 } from '../ast/types/classes'
-import { OBJECT_CLASS, SUPER_KEYWORD, THIS_KEYWORD } from './constants'
+import { SUPER_KEYWORD, THIS_KEYWORD } from './constants'
 
 export const localVarDeclNoInitNode = (
   localVariableType: UnannType,
@@ -132,11 +131,4 @@ export const expConInvNode = (srcNode: Node): ExplicitConstructorInvocation => (
   thisOrSuper: SUPER_KEYWORD,
   argumentList: [],
   location: srcNode.location
-})
-
-export const objClassDeclNode = (): ClassDeclaration => ({
-  kind: 'NormalClassDeclaration',
-  classModifier: [],
-  typeIdentifier: OBJECT_CLASS,
-  classBody: []
 })
