@@ -265,7 +265,7 @@ export function atan2(y: number, x: number): number {
   const piO4 = 7.85398163397448279e-1
   const piO2 = 1.570796326794896558
   const pi = 3.141592653589793116
-  const piLo = 1.2246467991473531772e-16
+  const piLo = 1.2246467991473532e-16
 
   const hx = hi(x)
   const ix = hx & 0x7fffffff
@@ -442,7 +442,7 @@ export function pow(x: number, y: number): number {
   const lg2 = 6.93147180559945286227e-1
   const lg2H = 6.93147182464599609375e-1
   const lg2L = -1.90465429995776804525e-9
-  const ovt = 8.0085662595372944372e-17 // -(1024 - log2(ovfl + .5ulp))
+  const ovt = 8.008566259537294e-17 // -(1024 - log2(ovfl + .5ulp))
   const cp = 9.61796693925975554329e-1 // 2/(3ln2)
   const cpH = 9.61796700954437255859e-1 // (float)cp
   const cpL = -7.02846165095275826516e-9 // tail of cp_h
@@ -455,7 +455,7 @@ export function pow(x: number, y: number): number {
   const hy = hi(y)
   const ly = lo(y)
   let ix = hx & 0x7fffffff
-  let iy = hy & 0x7fffffff
+  const iy = hy & 0x7fffffff
 
   // y == zero: x**0 = 1
   if ((iy | ly) === 0) return one
@@ -548,7 +548,7 @@ export function pow(x: number, y: number): number {
     if (ix > 0x3ff00000) return hy > 0 ? s * huge * huge : s * tiny * tiny
     // now |1-x| is tiny <= 2**-20, suffice to compute log(x) by x-x^2/2+x^3/3-x^4/4
     const t = ax - one // t has 20 trailing zeros
-    const w = t * t * (0.5 - t * (0.3333333333333333333333 - t * 0.25))
+    const w = t * t * (0.5 - t * (0.3333333333333333 - t * 0.25))
     const u = ivln2H * t // ivln2_h has 21 sig. bits
     const v = t * ivln2L - w * ivln2
     t1 = withLo(u + v, 0)
@@ -609,7 +609,7 @@ export function pow(x: number, y: number): number {
 
   // split up y into y1+y2 and compute (y1+y2)*(t1+t2)
   const y1 = withLo(y, 0)
-  let pL = (y - y1) * t1 + y * t2
+  const pL = (y - y1) * t1 + y * t2
   let pH = y1 * t1
   let z = pL + pH
   const j = hi(z)
