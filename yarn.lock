@@ -861,6 +861,11 @@
   resolved "https://registry.yarnpkg.com/@sourceacademy/common-autocomplete/-/common-autocomplete-0.0.1.tgz#ee5a320d6aa093b11885e9db3a4656daf33b79e6"
   integrity sha512-UM1W5KH+okk9GplmOvJZmG03/7gkBGpV11/7R4NDmT+zQAv0xOLEOHO49e/AnQQ6eF3sHoY0eeUGWme044ly2Q==
 
+"@sourceacademy/common-autocomplete@^0.0.3":
+  version "0.0.3"
+  resolved "https://registry.yarnpkg.com/@sourceacademy/common-autocomplete/-/common-autocomplete-0.0.3.tgz#c643e0805f77303a5d780d515eb19cae4112e227"
+  integrity sha512-WyPwF98gKKVK1eVz4uHzVCOOZ6XL5RCkq7nLvKiEO3ZSu3+6Ce4AR6xPj1j1HfSzKIqWDlJmJcFsngrxleWgJg==
+
 "@sourceacademy/conductor@^0.8.3":
   version "0.8.3"
   resolved "https://registry.yarnpkg.com/@sourceacademy/conductor/-/conductor-0.8.3.tgz#e4af1b16c90bbf2ccd73161893291854bf535c6b"
