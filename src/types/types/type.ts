@@ -3,7 +3,7 @@ import { CannotBeDereferencedError, TypeCheckerError } from '../errors'
 import { Method } from './methods'
 
 export interface Type {
-  // TODO: Change to use Identifier Node
+  // TODO(#161): Change to use Identifier Node
   accessField(_name: string, location: Location): Type | TypeCheckerError
   accessMethod(_name: string, location: Location): Method[] | TypeCheckerError
   canBeAssigned(type: Type): boolean
@@ -11,7 +11,7 @@ export interface Type {
   toString(): string
 }
 
-// TODO: Change Type to an interface
+// TODO(#161): Change Type to an interface
 export abstract class PrimitiveType implements Type {
   public name: string
   constructor(name: string) {

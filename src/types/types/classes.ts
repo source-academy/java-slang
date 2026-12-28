@@ -123,7 +123,7 @@ export class ClassType extends ClassOrInterfaceType implements Class {
     return !!method
   }
 
-  // TODO: Method overloading resolution (now it returns first match)
+  // TODO(#161): Method overloading resolution (now it returns first match)
   public invokeConstructor(args: Arguments): Type | TypeCheckerError {
     if (this._constructors.length === 0) {
       const constructor = new Method(this.name, this)
@@ -137,7 +137,7 @@ export class ClassType extends ClassOrInterfaceType implements Class {
     return this._constructors[this._constructors.length - 1].invoke(args)
   }
 
-  // TODO: Method overloading resolution (now it returns first match)
+  // TODO(#161): Method overloading resolution (now it returns first match)
   public invokeMethod(name: Identifier, args: Arguments): Type | TypeCheckerError {
     const methods = this._methods.get(name.identifier)
     if (!methods) return this.getParentClass().invokeMethod(name, args)

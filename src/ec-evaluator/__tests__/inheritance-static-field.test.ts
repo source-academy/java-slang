@@ -115,7 +115,7 @@ describe("evaluate static fields with inheritance", () => {
     expect(result).toEqual(undefined);
     expect((context.control as ControlStub).getTrace().map(i => getControlItemStr(i))).toEqual(expectedControlTrace);
     expect((context.stash as StashStub).getTrace().map(i => getStashItemStr(i))).toEqual(expectedStashTrace);
-    // TODO test env
+    // TODO(#157): test env
   });
 
   it("evaluate shadowed static field via simple name correctly", () => {
@@ -233,7 +233,7 @@ describe("evaluate static fields with inheritance", () => {
     expect(result).toEqual(undefined);
     expect((context.control as ControlStub).getTrace().map(i => getControlItemStr(i))).toEqual(expectedControlTrace);
     expect((context.stash as StashStub).getTrace().map(i => getStashItemStr(i))).toEqual(expectedStashTrace);
-    // TODO test env
+    // TODO(#157): test env
   });
 
   it("evaluate inherited static field via qualified name correctly", () => {
@@ -442,7 +442,7 @@ describe("evaluate static fields with inheritance", () => {
     expect(result).toEqual(undefined);
     expect((context.control as ControlStub).getTrace().map(i => getControlItemStr(i))).toEqual(expectedControlTrace);
     expect((context.stash as StashStub).getTrace().map(i => getStashItemStr(i))).toEqual(expectedStashTrace);
-    // TODO test env
+    // TODO(#157): test env
   });
 
   it("evaluate shadowed static field via subclass qualified name correctly", () => {
@@ -661,7 +661,7 @@ describe("evaluate static fields with inheritance", () => {
     expect(result).toEqual(undefined);
     expect((context.control as ControlStub).getTrace().map(i => getControlItemStr(i))).toEqual(expectedControlTrace);
     expect((context.stash as StashStub).getTrace().map(i => getStashItemStr(i))).toEqual(expectedStashTrace);
-    // TODO test env
+    // TODO(#157): test env
   });
 
   it("evaluate shadowed static field via superclass qualified name correctly", () => {
@@ -880,7 +880,7 @@ describe("evaluate static fields with inheritance", () => {
     expect(result).toEqual(undefined);
     expect((context.control as ControlStub).getTrace().map(i => getControlItemStr(i))).toEqual(expectedControlTrace);
     expect((context.stash as StashStub).getTrace().map(i => getStashItemStr(i))).toEqual(expectedStashTrace);
-    // TODO test env
+    // TODO(#157): test env
   });
 
   it("should not be able to access subclass static field via superclass qualified name", () => {

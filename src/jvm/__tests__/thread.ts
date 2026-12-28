@@ -38,7 +38,7 @@ describe('Thread', () => {
   })
   
   test('should correctly handle synchronized methods and monitor entering/exiting', () => {
-    // TODO
+    // TODO(#159): complete
   });
   
   test('should properly manage thread status transitions', () => {
@@ -67,7 +67,7 @@ describe('Thread', () => {
   })
   
   test('should manage wide (64-bit) values on the operand stack correctly', () => {
-    // TODO
+    // TODO(#159): complete
   })
 
   test('should route an exception to a matching try-catch handler in the current method', () => {

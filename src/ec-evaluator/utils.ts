@@ -364,7 +364,7 @@ export const prependInstanceFieldsInitIfNeeded = (
 
 export const appendOrReplaceReturn = (constructor: ConstructorDeclaration): void => {
   const conBodyBlockStmts: BlockStatement[] = constructor.constructorBody.blockStatements
-  // TODO deep search
+  // TODO(#158): deep search
   const returnStmt = conBodyBlockStmts.find(
     stmt => stmt.kind === 'ReturnStatement' && stmt.exp.kind === 'Void'
   )
@@ -379,7 +379,7 @@ export const appendOrReplaceReturn = (constructor: ConstructorDeclaration): void
 
 export const appendEmtpyReturn = (method: MethodDeclaration): void => {
   const mtdBodyBlockStmts: BlockStatement[] = method.methodBody.blockStatements
-  // TODO deep search
+  // TODO(#158): deep search
   if (!mtdBodyBlockStmts.find(stmt => stmt.kind === 'ReturnStatement')) {
     // Add empty ReturnStatement if absent.
     mtdBodyBlockStmts.push(emptyReturnStmtNode(method))
@@ -409,7 +409,7 @@ export const searchMainMtdClass = (classes: ClassDeclaration[]) => {
  * Method overloading and overriding resolution.
  */
 const isSubtype = (subtype: UnannType, supertype: UnannType, classStore: EnvNode): boolean => {
-  // TODO handle primitive subtyping relation
+  // TODO(#158): handle primitive subtyping relation
   if (subtype === 'String[]' || subtype === 'int') return true
 
   let isSubtype = false

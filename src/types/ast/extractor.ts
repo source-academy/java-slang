@@ -859,7 +859,7 @@ class AstExtractor extends BaseJavaCstVisitor {
     return this.visit(ctx.statementExpressionList)
   }
 
-  // TODO:
+  // TODO(#160): complete
   // @ts-expect-error ts(7023)
   fqnOrRefType(ctx: JavaParser.FqnOrRefTypeCtx) {
     if (ctx.Dot && ctx.fqnOrRefTypePartRest && ctx.fqnOrRefTypePartRest.length > 0) {
@@ -926,7 +926,7 @@ class AstExtractor extends BaseJavaCstVisitor {
     throw new Error('Not implemented')
   }
 
-  // TODO: Might need 2 passes of AST to convert StatementNoShortIf
+  // TODO(#160): Might need 2 passes of AST to convert StatementNoShortIf
   ifStatement(ctx: JavaParser.IfStatementCtx): AST.IfThenStatement | AST.IfThenElseStatement {
     if (!ctx.Else) {
       const ifThenStatement: AST.IfThenStatement = {

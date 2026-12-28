@@ -66,7 +66,7 @@ export const createMethod = (
     if (error instanceof TypeCheckerError) return error
   }
 
-  // TODO: Add exceptions for method signatures
+  // TODO(#161): Add exceptions for method signatures
   // Add declared exceptions (throws clause) if present
   const throwsNode: any =
     node.kind === 'MethodDeclaration' ? node.methodHeader.throws : node.throws

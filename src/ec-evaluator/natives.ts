@@ -121,7 +121,7 @@ const unquote = (token: string): string =>
 
 const getHashCode = (obj: VarValue, interfaces: Interfaces): number => {
   if (obj.kind !== StructType.OBJECT) {
-    // TODO: throw error here
+    // TODO(#158): throw error here
     throw new RuntimeError('Attempt to retrieve hashCode from non-Object')
   }
 

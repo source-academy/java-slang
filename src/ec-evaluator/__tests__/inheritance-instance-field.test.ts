@@ -260,7 +260,7 @@ describe("evaluate instance fields with inheritance", () => {
     expect(result).toEqual(undefined);
     expect((context.control as ControlStub).getTrace().map(i => getControlItemStr(i))).toEqual(expectedControlTrace);
     expect((context.stash as StashStub).getTrace().map(i => getStashItemStr(i))).toEqual(expectedStashTrace);
-    // TODO test env
+    // TODO(#157): test env
   });
 
   it("evaluate shadowed instance field via simple name correctly", () => {
@@ -530,7 +530,7 @@ describe("evaluate instance fields with inheritance", () => {
     expect(result).toEqual(undefined);
     expect((context.control as ControlStub).getTrace().map(i => getControlItemStr(i))).toEqual(expectedControlTrace);
     expect((context.stash as StashStub).getTrace().map(i => getStashItemStr(i))).toEqual(expectedStashTrace);
-    // TODO test env
+    // TODO(#157): test env
   });
 
   it("evaluate inherited instance field via qualified name correctly", () => {
@@ -745,7 +745,7 @@ describe("evaluate instance fields with inheritance", () => {
     expect(result).toEqual(undefined);
     expect((context.control as ControlStub).getTrace().map(i => getControlItemStr(i))).toEqual(expectedControlTrace);
     expect((context.stash as StashStub).getTrace().map(i => getStashItemStr(i))).toEqual(expectedStashTrace);
-    // TODO test env
+    // TODO(#157): test env
   });
 
   it("evaluate shadowed instance field via subclass qualified name correctly", () => {
@@ -976,7 +976,7 @@ describe("evaluate instance fields with inheritance", () => {
     expect(result).toEqual(undefined);
     expect((context.control as ControlStub).getTrace().map(i => getControlItemStr(i))).toEqual(expectedControlTrace);
     expect((context.stash as StashStub).getTrace().map(i => getStashItemStr(i))).toEqual(expectedStashTrace);
-    // TODO test env
+    // TODO(#157): test env
   });
 
   it("evaluate shadowed instance field via superclass qualified name correctly", () => {
@@ -1207,7 +1207,7 @@ describe("evaluate instance fields with inheritance", () => {
     expect(result).toEqual(undefined);
     expect((context.control as ControlStub).getTrace().map(i => getControlItemStr(i))).toEqual(expectedControlTrace);
     expect((context.stash as StashStub).getTrace().map(i => getStashItemStr(i))).toEqual(expectedStashTrace);
-    // TODO test env
+    // TODO(#157): test env
   });
 
   it("should not be able to access subclass instance field via superclass qualified name", () => {

@@ -114,7 +114,7 @@ describe("evaluate main method correctly", () => {
     expect(result).toEqual(undefined);
     expect((context.control as ControlStub).getTrace().map(i => getControlItemStr(i))).toEqual(expectedControlTrace);
     expect((context.stash as StashStub).getTrace().map(i => getStashItemStr(i))).toEqual(expectedStashTrace);
-    // TODO test env
+    // TODO(#157): test env
   });
 
   it("should not hardcode initial method invocation to Test.main()", () => {
@@ -351,6 +351,6 @@ describe("evaluate main method correctly", () => {
     expect(result).toEqual(undefined);
     expect((context.control as ControlStub).getTrace().map(i => getControlItemStr(i))).toEqual(expectedControlTrace);
     expect((context.stash as StashStub).getTrace().map(i => getStashItemStr(i))).toEqual(expectedStashTrace);
-    // TODO test env
+    // TODO(#157): test env
   });
 });
