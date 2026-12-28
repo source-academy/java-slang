@@ -151,7 +151,6 @@ export class StatementExtractor extends BaseJavaCstVisitorWithDefaults {
   switchBlockStatementGroup(ctx: SwitchBlockStatementGroupCtx): SwitchCase {
     const blockStatementExtractor = new BlockStatementExtractor();
 
-
     return {
       kind: "SwitchCase",
       labels: ctx.switchLabel.flatMap((label) => this.visit(label)),
@@ -164,36 +163,6 @@ export class StatementExtractor extends BaseJavaCstVisitorWithDefaults {
         : [],
     };
   }
-
-  // switchLabel(ctx: SwitchLabelCtx): CaseLabel | DefaultLabel {
-  //   // Check if the context contains a "case" label
-  //   if (ctx.caseOrDefaultLabel?.[0]?.children?.Case) {
-  //     const expressionExtractor = new ExpressionExtractor();
-  //     // @ts-ignore
-  //     const expressionCtx = ctx.caseOrDefaultLabel[0].children.caseLabelElement[0]
-  //       .children.caseConstant[0].children.ternaryExpression[0].children;
-  //
-  //     // Ensure the expression context is valid before proceeding
-  //     if (!expressionCtx) {
-  //       throw new Error("Invalid Case expression in switch label");
-  //     }
-  //
-  //     const expression = expressionExtractor.ternaryExpression(expressionCtx);
-  //
-  //     return {
-  //       kind: "CaseLabel",
-  //       expression: expression,
-  //     };
-  //   }
-  //
-  //   // Check if the context contains a "default" label
-  //   if (ctx.caseOrDefaultLabel?.[0]?.children?.Default) {
-  //     return { kind: "DefaultLabel" };
-  //   }
-  //
-  //   // Throw an error if the context does not match expected patterns
-  //   throw new Error("Invalid switch label: Neither 'case' nor 'default' found");
-  // }
 
   switchLabel(ctx: SwitchLabelCtx): Array<CaseLabel | DefaultLabel> {
     const expressionExtractor = new ExpressionExtractor();
