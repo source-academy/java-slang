@@ -131,13 +131,11 @@ class AstExtractor extends BaseJavaCstVisitor {
         location: getLocation(ctx.New[0])
       }
     }
-    // if (ctx.classOrInterfaceType && ctx.arrayCreationExplicitInitSuffix) {
     return {
       ...this.visit(ctx.arrayCreationExplicitInitSuffix!),
       type: this.visit(ctx.classOrInterfaceType!),
       location: getLocation(ctx.New[0])
     }
-    // }
   }
 
   arrayInitializer(ctx: JavaParser.ArrayInitializerCtx): AST.ArrayInitializer {
@@ -239,7 +237,6 @@ class AstExtractor extends BaseJavaCstVisitor {
     if (ctx.classDeclaration) return this.visit(ctx.classDeclaration)
     if (ctx.localVariableDeclarationStatement)
       return this.visit(ctx.localVariableDeclarationStatement)
-    // if (ctx.statement)
     return this.visit(ctx.statement!)
   }
 
@@ -280,7 +277,6 @@ class AstExtractor extends BaseJavaCstVisitor {
       return { caseConstants: ctx.caseConstant.map(caseConstant => this.visit(caseConstant)) }
     if (ctx.pattern) return { casePatterns: ctx.pattern.map(pattern => this.visit(pattern)) }
     if (ctx.Default) return { default: getNode(ctx.Default[0]) as AST.Default }
-    // if (ctx.Null)
     return { null: getNode(ctx.Null![0]) as AST.Null }
   }
 
@@ -304,13 +300,11 @@ class AstExtractor extends BaseJavaCstVisitor {
         location: getLocation(ctx.Case[0])
       } as AST.SwitchLabel
     }
-    // if (ctx.Default)
     return getNode(ctx.Default![0]) as AST.Default
   }
 
   castExpression(ctx: JavaParser.CastExpressionCtx): AST.CastExpression {
     if (ctx.primitiveCastExpression) return this.visit(ctx.primitiveCastExpression)
-    // if (ctx.referenceTypeCastExpression)
     return this.visit(ctx.referenceTypeCastExpression!)
   }
 
@@ -368,7 +362,6 @@ class AstExtractor extends BaseJavaCstVisitor {
     if (ctx.classMemberDeclaration) return this.visit(ctx.classMemberDeclaration)
     if (ctx.constructorDeclaration) return this.visit(ctx.constructorDeclaration)
     if (ctx.instanceInitializer) return this.visit(ctx.instanceInitializer)
-    // if (ctx.staticInitializer)
     return this.visit(ctx.staticInitializer!)
   }
 
@@ -397,7 +390,6 @@ class AstExtractor extends BaseJavaCstVisitor {
     if (ctx.classDeclaration) return this.visit(ctx.classDeclaration)
     if (ctx.fieldDeclaration) return this.visit(ctx.fieldDeclaration)
     if (ctx.interfaceDeclaration) return this.visit(ctx.interfaceDeclaration)
-    // if (ctx.methodDeclaration)
     return this.visit(ctx.methodDeclaration!)
   }
 
@@ -720,7 +712,6 @@ class AstExtractor extends BaseJavaCstVisitor {
   ): AST.ExplicitConstructorInvocation {
     if (ctx.qualifiedExplicitConstructorInvocation)
       return this.visit(ctx.qualifiedExplicitConstructorInvocation)
-    // if (ctx.unqualifiedExplicitConstructorInvocation)
     return this.visit(ctx.unqualifiedExplicitConstructorInvocation!)
   }
 
@@ -742,7 +733,6 @@ class AstExtractor extends BaseJavaCstVisitor {
 
   expression(ctx: JavaParser.ExpressionCtx): AST.Expression {
     if (ctx.lambdaExpression) return this.visit(ctx.lambdaExpression)
-    // if (ctx.ternaryExpression)
     return this.visit(ctx.ternaryExpression!)
   }
 
@@ -831,13 +821,11 @@ class AstExtractor extends BaseJavaCstVisitor {
 
   forInit(ctx: JavaParser.ForInitCtx): AST.ForInit {
     if (ctx.localVariableDeclaration) return this.visit(ctx.localVariableDeclaration)
-    // if (ctx.statementExpressionList)
     return this.visit(ctx.statementExpressionList!)
   }
 
   formalParameter(ctx: JavaParser.FormalParameterCtx): AST.FormalParameter {
     if (ctx.variableArityParameter) return this.visit(ctx.variableArityParameter)
-    // if (ctx.variableParaRegularParameter)
     return this.visit(ctx.variableParaRegularParameter!)
   }
 
@@ -851,7 +839,6 @@ class AstExtractor extends BaseJavaCstVisitor {
 
   forStatement(ctx: JavaParser.ForStatementCtx): AST.ForStatement {
     if (ctx.basicForStatement) return this.visit(ctx.basicForStatement)
-    // if (ctx.enhancedForStatement)
     return this.visit(ctx.enhancedForStatement!)
   }
 
@@ -1023,7 +1010,6 @@ class AstExtractor extends BaseJavaCstVisitor {
 
   interfaceDeclaration(ctx: JavaParser.InterfaceDeclarationCtx): AST.InterfaceDeclaration {
     if (ctx.annotationTypeDeclaration) throw new Error('Not implemented')
-    // if (ctx.normalInterfaceDeclaration) {
     return {
       ...this.visit(ctx.normalInterfaceDeclaration!),
       interfaceModifiers: ctx.interfaceModifier
@@ -1033,7 +1019,6 @@ class AstExtractor extends BaseJavaCstVisitor {
         ? getLocation(ctx.interfaceModifier[0].location)
         : getLocation(ctx.normalInterfaceDeclaration![0].location)
     }
-    // }
   }
 
   interfaceMemberDeclaration(
@@ -1042,7 +1027,6 @@ class AstExtractor extends BaseJavaCstVisitor {
     if (ctx.classDeclaration) return this.visit(ctx.classDeclaration)
     if (ctx.constantDeclaration) return this.visit(ctx.constantDeclaration)
     if (ctx.interfaceDeclaration) return this.visit(ctx.interfaceDeclaration)
-    // if (ctx.interfaceMethodDeclaration)
     return this.visit(ctx.interfaceMethodDeclaration!)
   }
 
@@ -1170,7 +1154,6 @@ class AstExtractor extends BaseJavaCstVisitor {
 
   lambdaBody(ctx: JavaParser.LambdaBodyCtx): AST.LambdaBody {
     if (ctx.block) return this.visit(ctx.block)
-    // if (ctx.expression)
     return this.visit(ctx.expression!)
   }
 
@@ -1185,25 +1168,21 @@ class AstExtractor extends BaseJavaCstVisitor {
 
   lambdaParameter(ctx: JavaParser.LambdaParameterCtx): AST.NormalLambdaParameter {
     if (ctx.regularLambdaParameter) return this.visit(ctx.regularLambdaParameter)
-    // if (ctx.variableArityParameter)
     return this.visit(ctx.variableArityParameter!)
   }
 
   lambdaParameterList(ctx: JavaParser.LambdaParameterListCtx): AST.LambdaParameterList {
     if (ctx.explicitLambdaParameterList) return this.visit(ctx.explicitLambdaParameterList)
-    // if (ctx.inferredLambdaParameterList)
     return this.visit(ctx.inferredLambdaParameterList!)
   }
 
   lambdaParameterType(ctx: JavaParser.LambdaParameterTypeCtx): AST.LambdaParameterType {
     if (ctx.Var) return getIdentifier(ctx.Var[0])
-    // if (ctx.unannType)
     return this.visit(ctx.unannType!)
   }
 
   lambdaParameters(ctx: JavaParser.LambdaParametersCtx): AST.LambdaParameters {
     if (ctx.lambdaParametersWithBraces) return this.visit(ctx.lambdaParametersWithBraces)
-    // if (ctx.Identifier) {
     return {
       kind: 'LambdaParameters',
       lambdaParameterList: {
@@ -1213,7 +1192,6 @@ class AstExtractor extends BaseJavaCstVisitor {
       },
       location: getLocation(ctx.Identifier![0])
     }
-    // }
   }
 
   lambdaParametersWithBraces(ctx: JavaParser.LambdaParametersWithBracesCtx): AST.LambdaParameters {
@@ -1279,7 +1257,6 @@ class AstExtractor extends BaseJavaCstVisitor {
 
   localVariableType(ctx: JavaParser.LocalVariableTypeCtx): AST.LocalVariableType {
     if (ctx.Var) return { kind: 'Var', location: getLocation(ctx.Var[0]) }
-    // if (ctx.unannType)
     return this.visit(ctx.unannType!)
   }
 
@@ -1290,7 +1267,6 @@ class AstExtractor extends BaseJavaCstVisitor {
   methodReferenceSuffix(ctx: JavaParser.MethodReferenceSuffixCtx): AST.New | AST.Identifier {
     if (ctx.typeArguments) throw new Error('Not implemented')
     if (ctx.New) return getIdentifier(ctx.New[0])
-    // if (ctx.Identifier)
     return getIdentifier(ctx.Identifier![0])
   }
 
@@ -1388,7 +1364,6 @@ class AstExtractor extends BaseJavaCstVisitor {
     ctx: JavaParser.NewExpressionCtx
   ): AST.ArrayCreationExpression | AST.UnqualifiedClassInstanceCreationExpression {
     if (ctx.arrayCreationExpression) return this.visit(ctx.arrayCreationExpression)
-    // if (ctx.unqualifiedClassInstanceCreationExpression)
     return this.visit(ctx.unqualifiedClassInstanceCreationExpression!)
   }
 
@@ -1423,7 +1398,6 @@ class AstExtractor extends BaseJavaCstVisitor {
 
   numericType(ctx: JavaParser.NumericTypeCtx): AST.NumericType {
     if (ctx.floatingPointType) return this.visit(ctx.floatingPointType)
-    // if (ctx.integralType)
     return this.visit(ctx.integralType!)
   }
 
@@ -1434,7 +1408,6 @@ class AstExtractor extends BaseJavaCstVisitor {
   ordinaryCompilationUnit(ctx: JavaParser.OrdinaryCompilationUnitCtx): AST.OrdinaryCompilationUnit {
     if (ctx.importDeclaration) throw new Error('Not implemented')
     if (ctx.packageDeclaration) throw new Error('Not implemented')
-    // if (ctx.typeDeclaration) {
     return {
       kind: 'OrdinaryCompilationUnit',
       topLevelClassOrInterfaceDeclarations: ctx.typeDeclaration!.map(typeDeclaration => {
@@ -1442,7 +1415,6 @@ class AstExtractor extends BaseJavaCstVisitor {
       }),
       location: getLocation(ctx.typeDeclaration![0].location)
     }
-    // }
   }
 
   packageDeclaration(ctx: JavaParser.PackageDeclarationCtx) {
@@ -1629,7 +1601,6 @@ class AstExtractor extends BaseJavaCstVisitor {
   primitiveType(ctx: JavaParser.PrimitiveTypeCtx): AST.PrimitiveType {
     if (ctx.annotation) throw new Error('Not implemented')
     if (ctx.Boolean) return getNode(ctx.Boolean[0]) as AST.Boolean
-    // if (ctx.numericType)
     return this.visit(ctx.numericType!)
   }
 
@@ -1794,7 +1765,6 @@ class AstExtractor extends BaseJavaCstVisitor {
 
   resource(ctx: JavaParser.ResourceCtx): AST.Resource {
     if (ctx.resourceInit) return this.visit(ctx.resourceInit)
-    // if (ctx.variableAccess)
     return this.visit(ctx.variableAccess!)
   }
 
@@ -1850,7 +1820,6 @@ class AstExtractor extends BaseJavaCstVisitor {
 
   result(ctx: JavaParser.ResultCtx): AST.Result {
     if (ctx.unannType) return this.visit(ctx.unannType)
-    // if (ctx.Void)
     return getNode(ctx.Void![0]) as AST.Void
   }
 
@@ -1872,7 +1841,6 @@ class AstExtractor extends BaseJavaCstVisitor {
     if (ctx.labeledStatement) return this.visit(ctx.labeledStatement)
     if (ctx.statementWithoutTrailingSubstatement)
       return this.visit(ctx.statementWithoutTrailingSubstatement)
-    // if (ctx.whileStatement)
     return this.visit(ctx.whileStatement!)
   }
 
@@ -1905,7 +1873,6 @@ class AstExtractor extends BaseJavaCstVisitor {
     if (ctx.synchronizedStatement) return this.visit(ctx.synchronizedStatement)
     if (ctx.throwStatement) return this.visit(ctx.throwStatement)
     if (ctx.tryStatement) return this.visit(ctx.tryStatement)
-    // if (ctx.yieldStatement)
     return this.visit(ctx.yieldStatement!)
   }
 
@@ -2062,7 +2029,6 @@ class AstExtractor extends BaseJavaCstVisitor {
     ctx: JavaParser.TypeDeclarationCtx
   ): AST.InterfaceDeclaration | AST.ClassDeclaration {
     if (ctx.interfaceDeclaration) return this.visit(ctx.interfaceDeclaration)
-    // if (ctx.classDeclaration)
     return this.visit(ctx.classDeclaration!)
   }
 
@@ -2123,12 +2089,10 @@ class AstExtractor extends BaseJavaCstVisitor {
 
   unannPrimitiveType(ctx: JavaParser.UnannPrimitiveTypeCtx): AST.UnannPrimitiveType {
     if (ctx.numericType) return this.visit(ctx.numericType)
-    // if (ctx.Boolean) {
     return {
       kind: 'Boolean',
       location: getLocation(ctx.Boolean![0])
     }
-    // }
   }
 
   unannPrimitiveTypeWithOptionalDimsSuffix(
@@ -2167,7 +2131,6 @@ class AstExtractor extends BaseJavaCstVisitor {
   unannType(ctx: JavaParser.UnannTypeCtx): AST.UnannType {
     if (ctx.unannPrimitiveTypeWithOptionalDimsSuffix)
       return this.visit(ctx.unannPrimitiveTypeWithOptionalDimsSuffix)
-    // if (ctx.unannReferenceType)
     return this.visit(ctx.unannReferenceType!)
   }
 
@@ -2309,7 +2272,6 @@ class AstExtractor extends BaseJavaCstVisitor {
 
   variableInitializer(ctx: JavaParser.VariableInitializerCtx): AST.VariableInitializer {
     if (ctx.arrayInitializer) return this.visit(ctx.arrayInitializer)
-    // if (ctx.expression)
     return this.visit(ctx.expression!)
   }
 
@@ -2325,7 +2287,6 @@ class AstExtractor extends BaseJavaCstVisitor {
 
   variableModifier(ctx: JavaParser.VariableModifierCtx): AST.VariableModifier {
     if (ctx.annotation) throw new Error('Not implemented')
-    // if (ctx.Final)
     return getIdentifier(ctx.Final![0])
   }
 
