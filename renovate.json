@@ -4,6 +4,7 @@
     "github>source-academy/.github"
   ],
   "enabledManagers": [
-    "npm"
+    "npm",
+    "github-actions"
   ]
 }
