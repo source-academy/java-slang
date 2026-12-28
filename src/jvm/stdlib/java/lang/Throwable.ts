@@ -3,7 +3,7 @@ import { logger } from '../../../utils'
 
 const functions = {
   /**
-   * @todo Not implemented. Returns this.
+   * @todo (#165) Not implemented. Returns this.
    * @param thread
    * @param locals
    */
@@ -13,7 +13,7 @@ const functions = {
   },
 
   /**
-   * @todo Not implemented. Returns 0.
+   * @todo (#165) Not implemented. Returns 0.
    * @param thread
    * @param locals
    */

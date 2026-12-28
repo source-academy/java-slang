@@ -573,7 +573,7 @@ export abstract class ClassData {
 
   /**
    * Inserts a constant into the constant pool and returns the index.
-   * @todo currently used by vmtargetbridge, remove if not needed.
+   * @todo (#159) currently used by vmtargetbridge, remove if not needed.
    */
   insertConstant(con: Constant): number {
     return this.constantPool.insert(con)
@@ -647,7 +647,7 @@ export abstract class ClassData {
   /**
    * Gets the protection domain associated with this class.
    * Returns null if absent.
-   * @todo not implemented.
+   * @todo (#159) not implemented.
    */
   getProtectionDomain(): JvmObject | null {
     return null

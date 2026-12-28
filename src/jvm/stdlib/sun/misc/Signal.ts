@@ -3,7 +3,7 @@ import { logger } from '../../../utils'
 
 const functions = {
   /**
-   * @todo Not implemented. Returns -1 (not found).
+   * @todo (#165) Not implemented. Returns -1 (not found).
    * @param thread
    */
   'findSignal(Ljava/lang/String;)I': (thread: Thread) => {

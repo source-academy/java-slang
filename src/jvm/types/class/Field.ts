@@ -99,7 +99,7 @@ export class Field {
 
   /**
    * Gets the reflected Method object.
-   * @todo partially implemented, annotations and signature of reflected object using null values.
+   * @todo (#159) partially implemented, annotations and signature of reflected object using null values.
    * @param thread
    * @returns
    */

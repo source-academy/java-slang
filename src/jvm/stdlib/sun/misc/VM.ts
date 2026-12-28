@@ -2,7 +2,7 @@ import Thread from '../../../thread'
 
 const functions = {
   /**
-   * @todo Not implemented. Assumes JVM is already initialized.
+   * @todo (#165) Not implemented. Assumes JVM is already initialized.
    * @param thread
    * @param locals
    */

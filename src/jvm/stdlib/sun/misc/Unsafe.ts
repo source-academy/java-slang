@@ -130,7 +130,7 @@ const functions = {
   },
 
   /**
-   * @todo Not implemented. Returns field slot, we should get the native field and return the vmindex of the field in its declaring class.
+   * @todo (#165) Not implemented. Returns field slot, we should get the native field and return the vmindex of the field in its declaring class.
    * @param thread
    * @param locals
    */
@@ -254,7 +254,7 @@ const functions = {
   },
 
   /**
-   * @todo Extra NestHost attribute added to the class so we pass access control. Should not be necessary but there is a bug in lambda creation process.
+   * @todo (#165) Extra NestHost attribute added to the class so we pass access control. Should not be necessary but there is a bug in lambda creation process.
    * @param thread
    * @param locals
    * @returns

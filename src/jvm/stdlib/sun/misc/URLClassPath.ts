@@ -3,7 +3,7 @@ import { logger } from '../../../utils'
 
 const functions = {
   /**
-   * @todo Not implemented. Returns null.
+   * @todo (#165) Not implemented. Returns null.
    * @param thread
    */
   'getLookupCacheURLs(Ljava/lang/ClassLoader;)[Ljava/net/URL;': (thread: Thread) => {
