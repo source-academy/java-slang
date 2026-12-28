@@ -3259,7 +3259,7 @@ const codeGenerators: { [type: string]: (node: Node, cg: CodeGenerator) => Compi
             (label): label is CaseLabel => label.kind === 'CaseLabel'
           )
           if (caseValue) {
-            // TODO: check for actual String equality instead of just rely on hashCode equality
+            // TODO(#162): check for actual String equality instead of just rely on hashCode equality
             //  (see the commented out code below)
 
             // const caseStr = (caseValue.expression as Literal).literalType.value;

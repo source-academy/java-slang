@@ -32,7 +32,7 @@ export class JNI {
     methodName: string,
     method: (thread: Thread, locals: any[]) => void
   ) {
-    // TODO: should we try to load the class?
+    // TODO(#159): should we try to load the class?
     if (!this.classes[className]) {
       this.classes[className] = {
         methods: {}

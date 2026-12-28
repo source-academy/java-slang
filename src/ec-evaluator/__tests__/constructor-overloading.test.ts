@@ -232,7 +232,7 @@ describe("evaluate constructor overloading resolution correctly", () => {
     expect(result).toEqual(undefined);
     expect((context.control as ControlStub).getTrace().map(i => getControlItemStr(i))).toEqual(expectedControlTrace);
     expect((context.stash as StashStub).getTrace().map(i => getStashItemStr(i))).toEqual(expectedStashTrace);
-    // TODO test env
+    // TODO(#157): test env
   });
 
   it("should resolve to Test(int x) instead of default constructor", () => {
@@ -414,7 +414,7 @@ describe("evaluate constructor overloading resolution correctly", () => {
     expect(result).toEqual(undefined);
     expect((context.control as ControlStub).getTrace().map(i => getControlItemStr(i))).toEqual(expectedControlTrace);
     expect((context.stash as StashStub).getTrace().map(i => getStashItemStr(i))).toEqual(expectedStashTrace);
-    // TODO test env
+    // TODO(#157): test env
   });
 
   it("should resolve to Test(int x) instead of method with similar descriptor", () => {
@@ -600,7 +600,7 @@ describe("evaluate constructor overloading resolution correctly", () => {
     expect(result).toEqual(undefined);
     expect((context.control as ControlStub).getTrace().map(i => getControlItemStr(i))).toEqual(expectedControlTrace);
     expect((context.stash as StashStub).getTrace().map(i => getStashItemStr(i))).toEqual(expectedStashTrace);
-    // TODO test env
+    // TODO(#157): test env
   });
 
   it("evaluate alternate constructor invocation correctly", () => {
@@ -816,6 +816,6 @@ describe("evaluate constructor overloading resolution correctly", () => {
     expect(result).toEqual(undefined);
     expect((context.control as ControlStub).getTrace().map(i => getControlItemStr(i))).toEqual(expectedControlTrace);
     expect((context.stash as StashStub).getTrace().map(i => getStashItemStr(i))).toEqual(expectedStashTrace);
-    // TODO test env
+    // TODO(#157): test env
   });
 });

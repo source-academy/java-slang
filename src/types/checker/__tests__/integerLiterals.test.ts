@@ -36,12 +36,12 @@ const testcases: {
     input: 'int decimal = 1__0;',
     result: { type: null, errors: [] }
   },
-  // TODO: For the following program, ast extractor returns undefined for variable initializer during the parsing.
+  // TODO(#161): For the following program, ast extractor returns undefined for variable initializer during the parsing.
   // {
   //   input: "int decimal = _1;",
   //   result: { type: null, errors: [new IllegalUnderscoreError()] },
   // },
-  // TODO: For the following program, java-parser throws an error during the parsing.
+  // TODO(#161): For the following program, java-parser throws an error during the parsing.
   // {
   //   input: "int decimal = 1_;",
   //   result: { type: null, errors: [new IllegalUnderscoreError()] },

@@ -97,7 +97,7 @@ export const isReferenceType = (type: Type): boolean => {
   return type instanceof ReferenceType
 }
 
-// TODO: Update for numeric choice context
+// TODO(#161): Update for numeric choice context
 export const numericPromotion = (...types: Type[]): Type[] => {
   for (let i = 0; i < types.length; i++) {
     if (isReferenceType(types[i])) types[i] = unboxReferenceType(types[i])

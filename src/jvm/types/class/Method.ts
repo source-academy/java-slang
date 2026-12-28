@@ -489,7 +489,7 @@ export class Method {
           attributes: {}
         } as Code
       },
-      -1 // FIXME: get a slot number from cls
+      -1 // FIXME(#159): get a slot number from cls
     )
 
     return bridge

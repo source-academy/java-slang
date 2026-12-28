@@ -210,7 +210,7 @@ export const cmdEvaluators: { [type: string]: CmdEvaluator } = {
     const superclass: Class | undefined = command.sclass
       ? environment.getClass(command.sclass)
       : undefined
-    // TODO Object should not extend global?
+    // TODO(#158): Object should not extend global?
     const fromEnv = superclass ? superclass.frame : environment.global
     environment.extendEnv(fromEnv, className)
 
@@ -389,7 +389,7 @@ export const cmdEvaluators: { [type: string]: CmdEvaluator } = {
     control.push(instr.resOverrideInstr(command))
     control.push(node.exprNameNode(target, command))
     control.push(instr.resOverloadInstr(identifier, command.argumentList.length, command))
-    // TODO: only Integer and ExpressionName are allowed as args
+    // TODO(#158): only Integer and ExpressionName are allowed as args
     control.push(...handleSequence(command.argumentList.map(a => instr.resTypeInstr(a, command))))
     control.push(instr.resTypeInstr(node.exprNameNode(target, command), command))
   },
@@ -683,7 +683,7 @@ export const cmdEvaluators: { [type: string]: CmdEvaluator } = {
           // Object constitutes chain of class/superclass frames,
           // but each frame does not hv its corresponding class,
           // so lookup needs to be done from its class wrt class hierarchy.
-          // TODO maybe encode class in frame name?
+          // TODO(#158): maybe encode class in frame name?
           objFrameClass = objFrameClass.superclass
           objFrame = objFrame.parent
         }
@@ -776,16 +776,16 @@ export const cmdEvaluators: { [type: string]: CmdEvaluator } = {
     stash: Stash,
     _interfaces: Interfaces
   ) => {
-    // TODO need to handle all type of arg expressions
+    // TODO(#158): need to handle all type of arg expressions
     const value: Expression | Class = command.value
 
-    // TODO cleaner way to do this?
+    // TODO(#158): cleaner way to do this?
     let type: UnannType
     if (value.kind === 'Literal') {
       if (value.literalType.kind === 'DecimalIntegerLiteral') {
         type = 'int'
       } else if (value.literalType.kind === 'StringLiteral') {
-        // TODO remove hardcoding
+        // TODO(#158): remove hardcoding
         type = 'String[]'
       }
     } else if (value.kind === 'ExpressionName') {

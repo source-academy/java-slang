@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-duplicate-type-constituents */
 
-// TODO: Refactor BinaryExpression
-// TODO: Refactor Literals
-// TODO: Refactor modifiers
-// TODO: Implement types for switch rules
-// TODO: Implement types for annotation
-// TODO: Implement types for packages and modules
+// TODO(#160): Refactor BinaryExpression
+// TODO(#160): Refactor Literals
+// TODO(#160): Refactor modifiers
+// TODO(#160): Implement types for switch rules
+// TODO(#160): Implement types for annotation
+// TODO(#160): Implement types for packages and modules
 
 export type Node =
   | BlockStatement
@@ -500,7 +500,7 @@ export type ExpressionName = {
 
 export type ExpressionStatement = StatementExpression
 
-// TODO:
+// TODO(#160): complete
 export type FieldAccess = {
   kind: 'FieldAccess'
   primary: Primary

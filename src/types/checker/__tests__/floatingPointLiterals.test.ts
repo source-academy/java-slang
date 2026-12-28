@@ -64,7 +64,7 @@ const testcases: {
     input: 'float decimalfloat = 1.F;',
     result: { type: null, errors: [] }
   },
-  // TODO: For the following program, java-parser throws an error during the parsing.
+  // TODO(#161): For the following program, java-parser throws an error during the parsing.
   // {
   //   input: "double decimaldouble = .;",
   //   result: { type: null, errors: [new Error()] },
@@ -113,12 +113,12 @@ const testcases: {
     input: 'float decimalfloat = .1F;',
     result: { type: null, errors: [] }
   },
-  // TODO: For the following program, java-parser throws an error during the parsing.
+  // TODO(#161): For the following program, java-parser throws an error during the parsing.
   // {
   //   input: "double hexdouble = 0x1.;",
   //   result: { type: null, errors: [new Error()] },
   // },
-  // TODO: For the following program, java-parser throws an error during the parsing.
+  // TODO(#161): For the following program, java-parser throws an error during the parsing.
   // {
   //   input: "double hexdouble = 0x1.1;",
   //   result: { type: null, errors: [] },
