@@ -596,7 +596,7 @@ export function runInvokeinterface(thread: Thread): void {
  * Adapted from Doppio {@link https://github.com/plasma-umass/doppio/blob/master/src/opcodes.ts#L1482}
  * Relies on several Java methods (e.g. linkMethodHandleConstant) for signature polymorphic methods.
  * Native implementations for its requried methods may not be fully implemented.
- * @todo linkCallSite seems to method in the bootstrap method instead of the vmtarget.
+ * @todo (#159) linkCallSite seems to method in the bootstrap method instead of the vmtarget.
  */
 export function runInvokedynamic(thread: Thread): void {
   const index = thread.getCode().getUint16(thread.getPC() + 1)

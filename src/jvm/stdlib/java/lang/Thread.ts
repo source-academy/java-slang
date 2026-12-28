@@ -21,7 +21,7 @@ const functions = {
   },
 
   /**
-   * @todo Not implemented. NOP.
+   * @todo (#165) Not implemented. NOP.
    * @param thread
    * @param locals
    */

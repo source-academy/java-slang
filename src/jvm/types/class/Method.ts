@@ -352,7 +352,7 @@ export class Method {
 
   /**
    * Generates a public bridge method for this method.
-   * @todo might not be necessary, lambdafactory is currently bugged and not using the bridge anyways.
+   * @todo (#159) might not be necessary, lambdafactory is currently bugged and not using the bridge anyways.
    * @returns
    */
   generateBridgeMethod() {

@@ -8,7 +8,7 @@ import { j2jsString, logger, primitiveNameToType } from '../../../utils'
 
 const functions = {
   /**
-   * @todo Not implemented. Returns 0 (assertions disabled).
+   * @todo (#165) Not implemented. Returns 0 (assertions disabled).
    * @param thread
    */
   'desiredAssertionStatus0(Ljava/lang/Class;)Z': (thread: Thread) => {
@@ -123,7 +123,7 @@ const functions = {
   },
 
   /**
-   * @todo Partially implemented. Throws an error when called with a non-null classloader.
+   * @todo (#165) Partially implemented. Throws an error when called with a non-null classloader.
    * @param thread
    * @param locals
    * @returns
@@ -292,7 +292,7 @@ const functions = {
   },
 
   /**
-   * @todo Partially implemented. Not implemented for reference classes, get data from enclosingmethod attribute for that.
+   * @todo (#165) Partially implemented. Not implemented for reference classes, get data from enclosingmethod attribute for that.
    * @param thread
    * @param locals
    * @returns

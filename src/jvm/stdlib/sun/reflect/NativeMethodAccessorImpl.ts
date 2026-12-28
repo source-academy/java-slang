@@ -7,7 +7,7 @@ import { autoUnbox, autoBox } from '../../../utils'
 
 const functions = {
   /**
-   * @todo Partially implemented. Exception wrapping not implemented.
+   * @todo (#165) Partially implemented. Exception wrapping not implemented.
    * @param thread
    * @param locals
    */

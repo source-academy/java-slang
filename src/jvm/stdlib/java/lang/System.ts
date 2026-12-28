@@ -73,7 +73,7 @@ const functions = {
     thread.returnStackFrame()
   },
   /**
-   * @todo Partially implemented. Sets hardcoded values as system properties, we should try to get the details from the environment.
+   * @todo (#165) Partially implemented. Sets hardcoded values as system properties, we should try to get the details from the environment.
    * @param thread
    * @param locals
    * @returns
@@ -174,7 +174,7 @@ const functions = {
   },
 
   /**
-   * @todo Not implemented. Returns 0.
+   * @todo (#165) Not implemented. Returns 0.
    * @param thread
    * @param locals
    */

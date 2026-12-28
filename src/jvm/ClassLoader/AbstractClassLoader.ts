@@ -189,7 +189,7 @@ export default abstract class AbstractClassLoader {
   /**
    * Gets the Java object representing the classloader.
    * Returns null for bootstrap classloader.
-   * @todo Not implemented.
+   * @todo (#159) Not implemented.
    */
   getJavaObject(): JvmObject | null {
     return null

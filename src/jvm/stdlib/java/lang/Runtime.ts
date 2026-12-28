@@ -2,7 +2,7 @@ import Thread from '../../../thread'
 
 const functions = {
   /**
-   * @todo Not implemented. Returns 1 (will there be more?).
+   * @todo (#165) Not implemented. Returns 1 (will there be more?).
    * @param thread
    * @param locals
    */

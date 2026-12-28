@@ -174,7 +174,7 @@ const functions = {
   },
 
   /**
-   * @todo Not implemented. Returns 0.
+   * @todo (#165) Not implemented. Returns 0.
    * @param thread
    */
   'getConstant(I)I': (thread: Thread) => {

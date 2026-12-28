@@ -1,7 +1,7 @@
 import Thread from '../thread'
 
 /**
- * @todo Not implemented. Pause the threadpool perhaps.
+ * @todo (#159) Not implemented. Pause the threadpool perhaps.
  */
 export function runBreakpoint(thread: Thread): void {
   thread.offsetPc(1)
@@ -10,7 +10,7 @@ export function runBreakpoint(thread: Thread): void {
 }
 
 /**
- * @todo Not implemented.
+ * @todo (#159) Not implemented.
  */
 export function runImpdep1(thread: Thread): void {
   thread.offsetPc(1)
@@ -18,7 +18,7 @@ export function runImpdep1(thread: Thread): void {
 }
 
 /**
- * @todo Not implemented.
+ * @todo (#159) Not implemented.
  */
 export function runImpdep2(thread: Thread): void {
   thread.offsetPc(1)
