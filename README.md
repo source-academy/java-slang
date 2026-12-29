@@ -79,7 +79,7 @@ $ yarn test --updateSnapshot
 
 ## How java-slang is used in Source Academy
 
-java-slang is used by the [Source Academy](https://sourceacademy.org), the immersive online experiential environment for learning programming. For this, java-slang is deployed in Conductor. The frontend of the Source Academy then includes the java-slang package in its deployment bundle.
+java-slang is used by the [Source Academy](https://sourceacademy.org), an online experiential environment for computational thinking. For this, java-slang is deployed in Conductor. The frontend of the Source Academy then includes the java-slang package in its deployment bundle.
 
 ## Using your local java-slang in Source Academy
 
